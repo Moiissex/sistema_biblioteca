@@ -1,0 +1,52 @@
+class Persona: 
+    def __init__(self, cedula, nombre, apellido, edad, direccion): 
+        self.cedula = cedula
+        self.nombre = nombre
+        self.apellido = apellido
+        self.edad = edad
+        self. direccion = direccion
+   
+    #metodos geter y seter
+    def get_nombre(self):
+        return self.nombre 
+    
+    def get_apellido(self):
+        return self.apellido
+    
+    def set_nombre(self, nuevo_nombre):
+        self._nombre = nuevo_nombre
+       
+    def saludar (self):
+        print ("hola te estoy saludadndo")
+        
+    def caminar (Self):
+        print ("Estoy caminando")
+  #==========================================================      
+        
+class Estudiante(Persona):
+    def __init__(self,cedula, nombre, apellido, edad, direccion, universidad, especialidad, ):
+        super().__init__(cedula, nombre, apellido, edad, direccion)
+        self.universidad = universidad
+        self.especialidad = especialidad
+        
+    def estudiar(self):
+        print ("Estoy estudiando")
+        
+#==========================================================
+class EstudianteTrabajador(Estudiante):
+    def __init__(self, cedula, nombre, apellido, edad, direccion, universidad, especialidad, cargo, salario):
+      super().__init__(cedula, nombre, apellido, edad, direccion, universidad, especialidad)
+      self.cargo = cargo
+      self.salario = salario
+      
+    def saludar(self):
+        print ("hola te estoy saludando como estudiante trabajador ")
+        
+    def trabajar(self):
+        print ("Estoy trabajando")  
+        
+#==========================================================
+trabajador = EstudianteTrabajador("1234567890", "Pedro", "lara", 28, "Caracas", "PSM", "Sistemas", "tecnico", 2000)
+print(f"{trabajador.get_nombre()} {trabajador.get_apellido()}")
+
+print(trabajador.cargo)

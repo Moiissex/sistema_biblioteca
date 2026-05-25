@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Prestamos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>📖 Prestamos</h1>
+    <a href="{% url 'app_prestamo:prestamo_create' %}" class="btn btn-primary">+ Nuevo Prstamo</a>
+</div>
+
+{% if prestamos %}
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Libro</th>
+            <th>Socio(es)</th>
+            <th>fecha_prestamo</th>
+            <th>fecha_limite</th>
+            <th>fecha_entrega</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for prestamo in prestamos %}
+        <tr>
+            <td>{{ prestamo.libro }}</td>
+            <td>{{ prestamo.socio }}</td>
+            <td>{{ prestamo.fecha_prestamo }}</td>
+            <td>{{ prestamo.fecha_limite }}</td>
+            <td>{{ prestamo.fecha_entrega }}</td>
+            <td>
+                <a href="{% url 'app_prestamo:prestamo_return' prestamo.pk %}" class="btn btn-sm btn-warning">✏️
+                    Devolver</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">
+    No hay Prestamos registrados. <a href="{% url 'app_prestamo:prestamo_create' %}">Registre el primer prestamo</a>
+</div>
+{% endif %}
+{% endblock %}
